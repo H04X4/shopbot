@@ -1,0 +1,39 @@
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.groupName {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--separator);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.name {
+  color: var(--label-2);
+}
+
+.value {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  align-self: flex-start;
+  padding: 2px 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}

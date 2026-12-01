@@ -1,0 +1,151 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px 4px;
+}
+
+.art {
+  margin: 0 -4px;
+  animation: rise-in 0.5s var(--ease) both;
+}
+
+.headRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.head {
+  flex: 1;
+  min-width: 0;
+}
+
+.share {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform 0.15s var(--ease);
+}
+
+.share:active {
+  transform: scale(0.9);
+}
+
+.share:disabled {
+  opacity: 0.5;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.08px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--label-2);
+  letter-spacing: -0.24px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.old {
+  font-size: 15px;
+  color: var(--label-2);
+  text-decoration: line-through;
+}
+
+.save {
+  align-self: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brand {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--label-2);
+}
+
+.specs {
+  margin-top: 24px;
+}
+
+.specsTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.desc {
+  white-space: pre-line;
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 23px;
+  letter-spacing: -0.32px;
+  color: var(--label-2);
+}
+
+.inCart {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.sum {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}

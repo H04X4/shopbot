@@ -1,0 +1,71 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  flex-shrink: 0;
+  animation: fade-in 0.2s var(--ease);
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    transform 0.15s var(--ease),
+    background 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.86);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+}
+
+.value {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.3s var(--ease-spring);
+}
+
+.sm {
+  height: 32px;
+}
+.sm .btn {
+  width: 32px;
+  height: 32px;
+}
+.sm .value {
+  min-width: 20px;
+  font-size: 15px;
+}
+
+.lg {
+  height: 50px;
+  padding: 0 4px;
+}
+.lg .btn {
+  width: 44px;
+  height: 44px;
+}
+.lg .value {
+  min-width: 32px;
+  font-size: 19px;
+}
+
+.fill {
+  background: var(--fill);
+}
+.fill .btn {
+  color: var(--accent);
+}
+
+.accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.accent .btn {
+  color: var(--on-accent);
+}

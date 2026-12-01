@@ -1,0 +1,110 @@
+.form {
+  padding-bottom: 8px;
+}
+
+.error {
+  color: var(--red);
+}
+
+.form input[data-invalid] {
+  caret-color: var(--red);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 0.5px solid var(--separator);
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.pair > label + label {
+  border-top: 0;
+  border-left: 0.5px solid var(--separator);
+}
+
+.fromTelegram {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-top: 0.5px solid var(--separator);
+  color: var(--accent);
+  font-size: 16px;
+  text-align: left;
+}
+
+.fromTelegram:active {
+  background: var(--fill);
+}
+
+.note {
+  margin: -12px 4px 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--label-2);
+}
+
+/* ---- delivery card ---- */
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+button.card:active {
+  background: var(--fill);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+}
+
+.card[data-empty] .cardIcon {
+  background: color-mix(in srgb, var(--orange) 16%, transparent);
+  color: var(--orange);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardBody strong {
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.cardBody span,
+.cardBody em {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--label-2);
+  overflow-wrap: anywhere;
+}
+
+.cardBody em {
+  margin-top: 4px;
+  font-style: normal;
+  color: var(--label-3);
+}
+
+.cardChevron {
+  align-self: center;
+  flex-shrink: 0;
+  color: var(--label-3);
+}

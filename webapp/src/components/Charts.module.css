@@ -1,0 +1,120 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 14px 13px;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation: rise-in 0.45s var(--ease) both;
+}
+
+.tileLabel {
+  font-size: 13px;
+  color: var(--label-2);
+  letter-spacing: -0.08px;
+}
+
+.tileValue {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tileHint {
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+.accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.accent .tileLabel,
+.accent .tileHint {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---- chart ---- */
+.chart {
+  padding: 16px;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.chartHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chartHead > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chartLabel {
+  font-size: 13px;
+  color: var(--label-2);
+}
+
+.chartValue {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chartDay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-size: 12px;
+  color: var(--label-2);
+  text-align: right;
+}
+
+.chartDay strong {
+  font-size: 15px;
+  color: var(--label);
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 110px;
+}
+
+.barCol {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 5px 5px 3px 3px;
+  background: var(--accent-soft);
+  transition:
+    background 0.2s,
+    height 0.5s var(--ease);
+}
+
+.barCol[data-active='true'] .bar {
+  background: var(--accent);
+}

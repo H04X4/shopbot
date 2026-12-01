@@ -1,0 +1,125 @@
+name: shopbot
+
+# Shared settings of the Go services (built from backend/Dockerfile).
+x-go-service: &go-service
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    nats:
+      condition: service_started
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shop}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-shop}']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nats:
+    image: nats:2.10-alpine
+    restart: unless-stopped
+    command: ['-js', '-sd', '/data', '-m', '8222']
+    volumes:
+      - natsdata:/data
+
+  catalog:
+    <<: *go-service
+    build: { context: ./backend, args: { SERVICE: catalog } }
+    environment:
+      HTTP_ADDR: ':8081'
+      DATABASE_URL: postgres://${POSTGRES_USER:-shop}:${POSTGRES_PASSWORD:-shop}@postgres:5432/catalog?sslmode=disable
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
+      MEDIA_DIR: /data/media
+      LOG_FORMAT: json
+    volumes:
+      - media:/data/media
+
+  order:
+    <<: *go-service
+    build: { context: ./backend, args: { SERVICE: order } }
+    environment:
+      HTTP_ADDR: ':8082'
+      DATABASE_URL: postgres://${POSTGRES_USER:-shop}:${POSTGRES_PASSWORD:-shop}@postgres:5432/orders?sslmode=disable
+      NATS_URL: nats://nats:4222
+      CATALOG_URL: http://catalog:8081
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      PAYMENT_TTL: ${PAYMENT_MINUTES:-15}m
+      TIMEZONE: ${TIMEZONE:-Europe/Moscow}
+      MAX_ACTIVE_ORDERS: ${MAX_ACTIVE_ORDERS:-5}
+      LOG_FORMAT: json
+
+  gateway:
+    <<: *go-service
+    build: { context: ./backend, args: { SERVICE: gateway } }
+    environment:
+      HTTP_ADDR: ':8080'
+      BOT_TOKEN: ${BOT_TOKEN:?set BOT_TOKEN in .env}
+      CATALOG_URL: http://catalog:8081
+      ORDER_URL: http://order:8082
+      BOT_URL: http://bot:8083
+      IMPORTER_URL: http://importer:8084
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      SHOP_NAME: ${SHOP_NAME:-Магазин}
+      DEV_AUTH: ${DEV_AUTH:-false}
+      LOG_FORMAT: json
+
+  bot:
+    <<: *go-service
+    build: { context: ./backend, args: { SERVICE: bot } }
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      HTTP_ADDR: ':8083'
+      ADMIN_CHAT_ID: ${ADMIN_CHAT_ID:-}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      OWNER_SETUP_CODE: ${OWNER_SETUP_CODE:-}
+      WEBAPP_URL: ${WEBAPP_URL:-}
+      SHOP_NAME: ${SHOP_NAME:-Магазин}
+      DEFAULT_REQUISITES: ${DEFAULT_REQUISITES:-}
+      TIMEZONE: ${TIMEZONE:-Europe/Moscow}
+      DATABASE_URL: postgres://${POSTGRES_USER:-shop}:${POSTGRES_PASSWORD:-shop}@postgres:5432/bot?sslmode=disable
+      NATS_URL: nats://nats:4222
+      ORDER_URL: http://order:8082
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      LOG_FORMAT: json
+
+  # Imports products (photos, description, characteristics) from M.Video.
+  importer:
+    build: { context: ./backend, args: { SERVICE: importer } }
+    restart: unless-stopped
+    environment:
+      HTTP_ADDR: ':8084'
+      CATALOG_URL: http://catalog:8081
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      LOG_FORMAT: json
+
+  # Telegram Mini App (static build) + reverse proxy /api → gateway.
+  # This is the only public port: point WEBAPP_URL (https) at it.
+  webapp:
+    build:
+      context: ./webapp
+      args:
+        VITE_SHOP_NAME: ${SHOP_NAME:-Магазин}
+        VITE_PAYMENT_MINUTES: ${PAYMENT_MINUTES:-15}
+    restart: unless-stopped
+    depends_on: [gateway]
+    ports:
+      - '${WEBAPP_PORT:-8000}:80'
+
+volumes:
+  pgdata:
+  natsdata:
+  media:

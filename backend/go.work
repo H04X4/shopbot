@@ -1,0 +1,10 @@
+go 1.26.0
+
+use (
+	./pkg
+	./services/bot
+	./services/catalog
+	./services/gateway
+	./services/importer
+	./services/order
+)

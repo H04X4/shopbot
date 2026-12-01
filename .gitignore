@@ -1,0 +1,11 @@
+.env
+node_modules
+dist
+.DS_Store
+backend/go.work.sum
+tsconfig.tsbuildinfo
+
+# Local artefacts
+shopbot.zip
+.claude/
+*.log

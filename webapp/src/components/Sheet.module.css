@@ -1,0 +1,59 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.visible .backdrop {
+  opacity: 1;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  max-width: 560px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  box-shadow: var(--shadow-sheet);
+  transform: translateY(105%);
+  transition: transform 0.45s var(--ease);
+  touch-action: none;
+}
+
+.visible .sheet {
+  transform: translateY(0);
+}
+
+.dragging .sheet {
+  transition: none;
+}
+
+.grabber {
+  flex-shrink: 0;
+  width: 36px;
+  height: 5px;
+  margin: 7px auto 3px;
+  border-radius: 3px;
+  background: var(--label-3);
+}
+
+.content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: calc(var(--safe-bottom) + 12px);
+}
